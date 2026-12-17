@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submission · JLJED Editorial</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="panel" data-root="../" data-active="submissions">
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Editorial panel"></nav>
+<div class="panel-main">
+<div id="topbar"></div>
+<main class="panel-content" id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="submissions.html">Submissions</a> / <span id="crumb"></span></nav>
+<div class="stack-s" style="gap:6px">
+<div class="cluster" id="chips"></div>
+<h1 id="title" style="font-size:24px;line-height:1.3"></h1>
+<p class="small" id="meta"></p>
+</div>
+
+<div class="wf-tabs" role="tablist" aria-label="Workflow stage" id="wf">
+<button role="tab" data-tab="sub">1 · Submission</button>
+<button role="tab" data-tab="rev">2 · Review</button>
+<button role="tab" data-tab="copy">3 · Copyediting</button>
+<button role="tab" data-tab="prod">4 · Production</button>
+</div>
+
+<div class="row" style="gap:24px">
+<div class="grow stack">
+<!-- Submission -->
+<section class="stack" data-panel="sub">
+<div class="box stack" style="padding:20px 22px">
+<div class="between"><h2 style="font-size:17px">Submission files</h2><button class="btn btn-sm" type="button" data-toast="Demo: file upload would open here.">Upload file</button></div>
+<div class="file"><span class="cluster"><span class="file-ic">DOCX</span><span><b>Manuscript (anonymised).docx</b><div class="small">Main document · 1.8 MB · uploaded by author</div></span></span><a href="#" data-pdf class="btn btn-sm">Download</a></div>
+<div class="file"><span class="cluster"><span class="file-ic">DOCX</span><span><b>Title page.docx</b><div class="small">Hidden from reviewers · 42 KB</div></span></span><a href="#" data-pdf class="btn btn-sm">Download</a></div>
+<div class="file"><span class="cluster"><span class="file-ic">ZIP</span><span><b>Figures 1–5.zip</b><div class="small">Figures · 7.4 MB</div></span></span><a href="#" data-pdf class="btn btn-sm">Download</a></div>
+</div>
+<div class="box stack-s" style="padding:20px 22px">
+<h2 style="font-size:17px">Pre-review checks</h2>
+<dl style="margin:0">
+<div class="kv"><dt>Similarity (Crossref Similarity Check)</dt><dd id="sim"></dd></div>
+<div class="kv"><dt>Anonymisation</dt><dd>Passed</dd></div>
+<div class="kv"><dt>Template and word count</dt><dd>Passed · 6,420 words</dd></div>
+<div class="kv"><dt>Ethics statement</dt><dd>Present</dd></div>
+<div class="kv"><dt>Fee waiver requested</dt><dd>Hidden from handling editor</dd></div>
+</dl>
+</div>
+<div class="box stack" style="padding:20px 22px">
+<h2 style="font-size:17px">Desk decision</h2>
+<p class="small">Send the manuscript to peer review, or decline it without review if it is out of scope or not ready.</p>
+<div class="cluster"><button class="btn btn-primary" type="button" data-decision="send">Send to review</button><button class="btn" type="button" data-decision="return">Return to author for changes</button><button class="btn btn-danger" type="button" data-decision="decline">Decline submission</button></div>
+</div>
+</section>
+
+<!-- Review -->
+<section class="stack" data-panel="rev" hidden>
+<div class="box stack" style="padding:20px 22px">
+<div class="between"><h2 style="font-size:17px">Reviewers · Round <span id="round"></span></h2><button class="btn btn-sm btn-primary" type="button" id="addRev">Add reviewer</button></div>
+<div class="table-wrap" style="border:0"><table class="t" style="min-width:560px">
+<thead><tr><th scope="col">Reviewer</th><th scope="col">Status</th><th scope="col">Due</th><th scope="col">Recommendation</th></tr></thead>
+<tbody id="revRows">
+<tr><td><b>Dr. Sunita Rao</b><div class="small">Double-blind</div></td><td><span class="chip chip-green">Completed</span></td><td>15 Dec 2026</td><td>Minor revision · <a href="#" data-toast="Demo: the full review form would open here.">Read review</a></td></tr>
+<tr><td><b>Dr. Nguyen Thi Hoa</b><div class="small">Double-blind</div></td><td><span class="chip chip-green">Completed</span></td><td>18 Dec 2026</td><td>Major revision · <a href="#" data-toast="Demo: the full review form would open here.">Read review</a></td></tr>
+<tr><td><b>Dr. Omar Siddiqui</b><div class="small">Double-blind</div></td><td><span class="chip chip-red">Overdue</span></td><td>15 Dec 2026</td><td><button class="link-btn" type="button" data-toast="Reminder email sent to Dr. Omar Siddiqui.">Send reminder</button></td></tr>
+</tbody></table></div>
+</div>
+<div class="box stack" style="padding:20px 22px">
+<h2 style="font-size:17px">Editorial decision</h2>
+<p class="small">Recommendations so far: 1 minor revision, 1 major revision. You can decide now or wait for the third review.</p>
+<div class="cluster"><button class="btn btn-primary" type="button" data-decision="accept">Accept</button><button class="btn" type="button" data-decision="minor">Request minor revisions</button><button class="btn" type="button" data-decision="major">Request major revisions</button><button class="btn btn-danger" type="button" data-decision="reject">Decline</button></div>
+</div>
+</section>
+
+<!-- Copyediting -->
+<section class="stack" data-panel="copy" hidden>
+<div class="box stack" style="padding:20px 22px">
+<h2 style="font-size:17px">Copyediting</h2>
+<div class="kv" style="border:0"><span>Copyeditor</span><span style="font-weight:600;color:var(--ink)">Nasima Akter</span></div>
+<div class="file"><span class="cluster"><span class="file-ic">DOCX</span><span><b>Accepted manuscript.docx</b><div class="small">Final version from author, round 2</div></span></span><a href="#" data-pdf class="btn btn-sm">Download</a></div>
+<div class="file"><span class="cluster"><span class="file-ic">DOCX</span><span><b>Copyedited manuscript.docx</b><div class="small">Tracked changes · waiting for author approval</div></span></span><a href="#" data-pdf class="btn btn-sm">Download</a></div>
+<div class="cluster"><button class="btn" type="button" data-toast="Author asked to approve copyedits.">Ask author to approve copyedits</button><button class="btn btn-primary" type="button" data-decision="toprod">Send to production</button></div>
+</div>
+</section>
+
+<!-- Production -->
+<section class="stack" data-panel="prod" hidden>
+<div class="box stack" style="padding:20px 22px">
+<h2 style="font-size:17px">Galleys</h2>
+<div class="file"><span class="cluster"><span class="file-ic">PDF</span><span><b>PDF galley</b><div class="small">Typeset · approved by author</div></span></span><a href="#" data-pdf class="btn btn-sm">Preview</a></div>
+<div class="file"><span class="cluster"><span class="file-ic">HTML</span><span><b>HTML full text</b><div class="small">Generated from JATS XML</div></span></span><a href="../article.html" class="btn btn-sm">Preview</a></div>
+<div class="file"><span class="cluster"><span class="file-ic">XML</span><span><b>JATS XML</b><div class="small">For indexers and archiving</div></span></span><a href="#" data-pdf class="btn btn-sm">Download</a></div>
+</div>
+<div class="box stack" style="padding:20px 22px">
+<h2 style="font-size:17px">Publication</h2>
+<div class="form-grid">
+<label class="lb">Issue<select class="in"><option>Vol. 2 No. 1 (June 2027)</option><option>Continuous publication (online first)</option></select></label>
+<label class="lb">Pages<input class="in" placeholder="e.g. 1–18"></label>
+<label class="lb">DOI<input class="in mono" id="doiField" readonly></label>
+</div>
+<div class="cluster"><button class="btn" type="button" data-toast="Article scheduled for Vol. 2 No. 1.">Schedule for issue</button><button class="btn btn-primary" type="button" data-decision="publish">Publish online now</button></div>
+</div>
+</section>
+</div>
+
+<aside class="side stack">
+<div class="box stack-s" style="padding:20px">
+<h2 style="font-size:15px">Participants</h2>
+<div class="cluster" style="gap:10px"><span class="avatar avatar-sm">FY</span><span><b style="font-size:14px">Farhana Yasmin</b><div class="small">Managing Editor</div></span></div>
+<div class="cluster" style="gap:10px"><span class="avatar avatar-sm" id="edInit"></span><span><b style="font-size:14px" id="edName"></b><div class="small">Section Editor</div></span></div>
+<div class="cluster" style="gap:10px"><span class="avatar avatar-sm" id="auInit"></span><span><b style="font-size:14px" id="auName"></b><div class="small">Author (hidden from reviewers)</div></span></div>
+<button class="btn btn-sm" type="button" data-toast="Demo: assign an editor, copyeditor or layout editor here." style="align-self:flex-start;margin-top:6px">Assign participant</button>
+</div>
+<div class="box stack-s" style="padding:20px">
+<h2 style="font-size:15px">Activity</h2>
+<ul class="timeline" id="activity"></ul>
+</div>
+<div class="box stack-s" style="padding:20px">
+<h2 style="font-size:15px">Discussion</h2>
+<p class="small">Private messages between editors and the author, logged with the submission.</p>
+<textarea class="in" rows="3" id="msg" placeholder="Write a message to the author"></textarea>
+<button class="btn btn-sm" type="button" id="sendMsg" style="align-self:flex-start">Send message</button>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+<div class="modal-box">
+<h2 id="mTitle" style="font-size:19px"></h2>
+<div id="mBody" class="stack"></div>
+<div class="cluster" style="justify-content:flex-end"><button class="btn" type="button" id="mCancel">Cancel</button><button class="btn btn-primary" type="button" id="mOk"></button></div>
+</div>
+</div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script>
+const s = SUBMISSIONS.find(x => x.id === MJ.param('id')) || SUBMISSIONS[2];
+const stageIdx = { Submission:0, Review:1, Copyediting:2, Production:3, Declined:1 }[s.stage];
+const tabs = ['sub','rev','copy','prod'];
+document.title = `${s.id} · JLJED Editorial`;
+document.getElementById('crumb').textContent = s.id;
+document.getElementById('title').textContent = s.title;
+document.getElementById('meta').textContent = `${s.id} · ${s.section} · Submitted ${s.submitted} · Round ${s.round}`;
+document.getElementById('chips').innerHTML = `<span class="chip ${s.stage === 'Declined' ? 'chip-red' : 'chip-blue'}">${MJ.esc(s.status)}</span>` + (s.due !== '—' ? `<span class="small">Next due ${s.due}</span>` : '');
+document.getElementById('sim').textContent = s.similarity === '—' ? 'Running…' : `${s.similarity} (mostly references)`;
+document.getElementById('round').textContent = s.round;
+document.getElementById('doiField').value = `10.5555/${s.id.toLowerCase()}`;
+const ed = s.editor === '—' ? 'Not yet assigned' : s.editor;
+document.getElementById('edName').textContent = ed; document.getElementById('edInit').textContent = s.editor === '—' ? '?' : MJ.initials(ed);
+document.getElementById('auName').textContent = s.author; document.getElementById('auInit').textContent = MJ.initials(s.author);
+const acts = [['Submitted by author', s.submitted], ['Similarity check completed', s.submitted]];
+if (stageIdx >= 1) acts.push(['Sent to review; 3 reviewers invited', ''], ['Review received from Dr. Sunita Rao', '']);
+if (stageIdx >= 2) acts.push(['Decision: accepted after revisions', ''], ['Article charge invoice created', '']);
+if (stageIdx >= 3) acts.push(['Galleys created', '']);
+document.getElementById('activity').innerHTML = acts.reverse().map(a => `<li><time>${a[1] || 'Earlier'}</time><span>${a[0]}</span></li>`).join('');
+
+/* Workflow tabs */
+const wfBtns = document.querySelectorAll('#wf button');
+function showTab(t){
+  wfBtns.forEach((b,i) => { b.setAttribute('aria-selected', String(b.dataset.tab === t)); b.classList.toggle('done', i <= stageIdx); });
+  document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== t);
+}
+wfBtns.forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+showTab(tabs[stageIdx]);
+
+/* Toast buttons */
+document.addEventListener('click', e => { const t = e.target.closest('[data-toast]'); if (t) { e.preventDefault(); MJ.toast(t.dataset.toast); } });
+
+/* Modal with email preview for decisions */
+const modal = document.getElementById('modal'), mTitle = document.getElementById('mTitle'), mBody = document.getElementById('mBody'), mOk = document.getElementById('mOk');
+let onOk = null;
+function openModal(title, body, ok, cb){ mTitle.textContent = title; mBody.innerHTML = body; mOk.textContent = ok; onOk = cb; modal.hidden = false; mOk.focus(); }
+function closeModal(){ modal.hidden = true; }
+document.getElementById('mCancel').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+mOk.addEventListener('click', () => { closeModal(); onOk && onOk(); });
+
+const first = s.author.split(' ')[0];
+const letters = {
+  send: ['Send to review', `The manuscript moves to the review stage. Next, invite at least two reviewers.`, () => showTab('rev')],
+  return: ['Return to author', `Dear ${first},\n\nThank you for submitting "${s.title}". Before we can send it for review, please make the following changes:\n\n- \n\nKind regards,\nFarhana Yasmin\nManaging Editor, JLJED`],
+  decline: ['Decline submission', `Dear ${first},\n\nThank you for submitting "${s.title}" to JLJED. After an initial assessment, the editors have decided not to send it for peer review because …\n\nKind regards,\nFarhana Yasmin`],
+  accept: ['Accept submission', `Dear ${first},\n\nWe are pleased to accept "${s.title}" for publication in JLJED. An invoice for the article charge (or confirmation of your waiver) follows separately. Our copyeditor will contact you shortly.\n\nKind regards,\nThe editors`, () => showTab('copy')],
+  minor: ['Request minor revisions', `Dear ${first},\n\nThe reviewers' comments on "${s.title}" are below. Please submit a revised version and a point-by-point response within 21 days.\n\n[Reviewer comments are attached automatically]\n\nKind regards,\nThe editors`],
+  major: ['Request major revisions', `Dear ${first},\n\nThe reviewers see merit in "${s.title}" but ask for substantial changes. Please submit a revised version and a point-by-point response within 45 days. The revision will be sent back to the reviewers.\n\nKind regards,\nThe editors`],
+  reject: ['Decline after review', `Dear ${first},\n\nAfter careful consideration of the reviewers' reports, we are unable to accept "${s.title}" for publication.\n\nKind regards,\nThe editors`],
+  toprod: ['Send to production', 'The copyedited manuscript moves to production for typesetting.', () => showTab('prod')],
+  publish: ['Publish online now', `The article will appear on the journal website and its DOI 10.5555/${s.id.toLowerCase()} will be deposited with Crossref.`]
+};
+document.querySelectorAll('[data-decision]').forEach(b => b.addEventListener('click', () => {
+  const [title, text, after] = letters[b.dataset.decision];
+  const isLetter = text.startsWith('Dear');
+  openModal(title, isLetter ? `<p class="small">This email goes to the author. Edit it before sending.</p><label class="lb">To<input class="in" value="${MJ.esc(s.author)} (corresponding author)" readonly></label><label class="lb">Message<textarea class="in" rows="10">${MJ.esc(text)}</textarea></label>` : `<p>${MJ.esc(text)}</p>`,
+    isLetter ? 'Send and record decision' : 'Confirm', () => { MJ.toast(`${title}: done. The decision is recorded in the activity log.`); after && after(); });
+}));
+
+/* Add reviewer */
+document.getElementById('addRev').addEventListener('click', () => {
+  openModal('Add reviewer', `<label class="lb">Search reviewer pool<input class="in" placeholder="Name or expertise"></label>
+  <div class="table-wrap"><table class="t"><thead><tr><th scope="col">Reviewer</th><th scope="col">Active</th><th scope="col">Avg days</th><th scope="col"><span class="sr-only">Select</span></th></tr></thead><tbody>
+  ${REVIEWERS.map((r,i) => `<tr><td><b>${r.name}</b><div class="small">${r.expertise} · ${r.completed} reviews done</div></td><td>${r.active}</td><td>${r.avgDays}</td><td><input type="radio" name="rv" value="${i}" ${i===1?'checked':''} aria-label="Select ${r.name}"></td></tr>`).join('')}
+  </tbody></table></div><label class="lb">Response due<input class="in" type="date" value="2027-01-07"></label>`, 'Send invitation', () => {
+    const r = REVIEWERS[document.querySelector('input[name=rv]:checked')?.value || 1];
+    document.getElementById('revRows').insertAdjacentHTML('beforeend', `<tr><td><b>${r.name}</b><div class="small">Double-blind</div></td><td><span class="chip chip-amber">Invited</span></td><td>7 Jan 2027</td><td class="small">Awaiting response</td></tr>`);
+    MJ.toast(`Invitation sent to ${r.name}.`);
+  });
+});
+
+document.getElementById('sendMsg').addEventListener('click', () => {
+  const m = document.getElementById('msg'); if (!m.value.trim()) return;
+  document.getElementById('activity').insertAdjacentHTML('afterbegin', `<li><time>Just now</time><span>Message to author: ${MJ.esc(m.value.slice(0,60))}${m.value.length > 60 ? '…' : ''}</span></li>`);
+  m.value = ''; MJ.toast('Message sent to the author.');
+});
+</script>
+</body>
+</html>

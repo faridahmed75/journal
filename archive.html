@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive · JLJED</title>
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-active="archive">
+<div id="site-top"></div>
+<main id="main">
+<div class="page-head"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Archive</nav>
+<h1>Archive</h1>
+<p class="muted">All issues of the journal, newest first. Every article is free to read and download.</p>
+</div></div>
+<section class="wrap section" style="padding-top:32px">
+<div class="sec-head"><h2>Volume 1 (2026)</h2></div>
+<div class="grid-3" id="issues" style="margin-top:20px"></div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script>
+document.getElementById('issues').innerHTML = ISSUES.map(i => {
+  const n = ARTICLES.filter(a => a.issue === i.id).length;
+  return `<a class="card" href="issue.html?id=${i.id}" style="flex-direction:row;gap:18px;align-items:flex-start">
+    <img src="assets/img/cover-${i.id}.svg" alt="" style="width:96px;border-radius:4px;flex:none">
+    <span class="stack-s" style="gap:6px">
+      ${i.current ? '<span class="chip chip-teal" style="align-self:flex-start">Current issue</span>' : ''}
+      <h3>Vol. ${i.vol} No. ${i.no} (${i.date})</h3>
+      <span class="muted" style="font-style:italic;font-family:var(--serif)">${MJ.esc(i.title)}</span>
+      <span class="small">${n} articles · pp. ${i.pages}</span>
+    </span></a>`;
+}).join('');
+</script>
+</body>
+</html>

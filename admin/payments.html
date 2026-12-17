@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payments and DOIs · JLJED Editorial</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="panel" data-root="../" data-active="payments">
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Editorial panel"></nav>
+<div class="panel-main">
+<div id="topbar"></div>
+<main class="panel-content" id="main">
+<div class="between"><h1>Payments and DOIs</h1><button class="btn" type="button" id="export">Export to CSV</button></div>
+<div class="tiles">
+<div class="tile"><b>BDT 12,000</b><span>Collected in BDT, 2026</span></div>
+<div class="tile"><b>USD 300</b><span>Collected in USD, 2026</span></div>
+<div class="tile"><b id="pendN"></b><span>Awaiting payment or confirmation</span></div>
+<div class="tile"><b>1</b><span>Waivers granted, 2026</span></div>
+</div>
+
+<div class="row" style="gap:24px">
+<section class="grow stack">
+<h2 style="font-size:18px">Article-charge invoices</h2>
+<div class="table-wrap"><table class="t" style="min-width:760px">
+<thead><tr><th scope="col">Invoice</th><th scope="col">Article and author</th><th scope="col">Amount</th><th scope="col">Method</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+<tbody id="inv"></tbody>
+</table></div>
+<p class="small">Invoices are created when an editor accepts a paper. Payments by bKash, SSLCommerz and PayPal are confirmed automatically; bank transfers need an admin to check the proof.</p>
+</section>
+<aside class="side box stack" style="padding:20px">
+<h2 style="font-size:17px">Charge settings</h2>
+<label class="lb">Bangladesh-based authors<input class="in" value="BDT 12,000"></label>
+<label class="lb">Authors in other countries<input class="in" value="USD 150"></label>
+<fieldset style="border:0;margin:0;padding:0" class="stack-s"><legend style="font-size:14px;font-weight:600;margin-bottom:6px">Payment methods</legend>
+<label class="ck" style="font-size:14px"><input type="checkbox" checked>bKash</label>
+<label class="ck" style="font-size:14px"><input type="checkbox" checked>SSLCommerz (cards, mobile banking)</label>
+<label class="ck" style="font-size:14px"><input type="checkbox" checked>PayPal</label>
+<label class="ck" style="font-size:14px"><input type="checkbox" checked>Bank transfer with proof</label>
+</fieldset>
+<label class="ck" style="font-size:14px"><input type="checkbox" checked>Automatic waiver for World Bank low-income countries</label>
+<button class="btn btn-primary" type="button" id="saveSet" style="align-self:flex-start">Save settings</button>
+</aside>
+</div>
+
+<section class="stack">
+<div class="between"><h2 style="font-size:18px">Crossref DOI deposits</h2><button class="btn btn-sm" type="button" id="deposit">Deposit queued DOIs</button></div>
+<div class="table-wrap"><table class="t" style="min-width:720px">
+<thead><tr><th scope="col">DOI</th><th scope="col">Article</th><th scope="col">Issue</th><th scope="col">Status</th></tr></thead>
+<tbody id="dois"></tbody>
+</table></div>
+</section>
+</main>
+</div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script>
+const chip = s => ({ 'Paid':'chip-green', 'Waived':'chip-grey', 'Proof uploaded':'chip-amber', 'Awaiting payment':'chip-amber' }[s] || 'chip-grey');
+function drawInv(){
+  document.getElementById('inv').innerHTML = INVOICES.map((v,i) => `<tr>
+    <th scope="row">${v.id}<div class="small" style="font-weight:400">${v.date}</div></th>
+    <td>${v.article}<div class="small">${MJ.esc(v.author)}</div></td><td style="white-space:nowrap">${v.amount}</td><td>${v.method}</td>
+    <td><span class="chip ${chip(v.status)}">${v.status}</span></td>
+    <td style="white-space:nowrap">${v.status === 'Proof uploaded' ? `<button class="btn btn-sm btn-primary" type="button" data-confirm="${i}">Check proof and confirm</button>` : v.status === 'Awaiting payment' ? `<button class="btn btn-sm" type="button" data-remind="${i}">Send reminder</button>` : `<button class="link-btn" type="button" data-receipt="${i}">${v.status === 'Waived' ? 'Waiver note' : 'Receipt'}</button>`}</td></tr>`).join('');
+  document.getElementById('pendN').textContent = INVOICES.filter(v => v.status === 'Proof uploaded' || v.status === 'Awaiting payment').length;
+}
+drawInv();
+document.getElementById('inv').addEventListener('click', e => {
+  const c = e.target.closest('[data-confirm]'), r = e.target.closest('[data-remind]'), rc = e.target.closest('[data-receipt]');
+  if (c) { INVOICES[c.dataset.confirm].status = 'Paid'; drawInv(); MJ.toast('Payment confirmed. Receipt emailed to the author.'); }
+  if (r) MJ.toast(`Payment reminder sent to ${INVOICES[r.dataset.remind].author}.`);
+  if (rc) MJ.toast('Demo: the PDF receipt would open here.');
+});
+const rows = ARTICLES.map(a => ({ doi: MJ.doi(a), title: a.title, issue: MJ.issue(a.issue), status: 'Registered' }));
+rows.unshift({ doi: '10.5555/jljed-2027-0101', title: 'Heat stress among garment workers in Gazipur', issue: { vol: 2, no: 1 }, status: 'Queued' }, { doi: '10.5555/jljed-2027-0102', title: 'Flood insurance pilots in the Mekong and Ganges deltas: a comparison', issue: { vol: 2, no: 1 }, status: 'Queued' });
+function drawDoi(){
+  document.getElementById('dois').innerHTML = rows.map(r => `<tr><td class="mono" style="white-space:nowrap">${r.doi}</td><td>${MJ.esc(r.title)}</td><td style="white-space:nowrap">Vol. ${r.issue.vol} No. ${r.issue.no}</td><td><span class="chip ${r.status === 'Registered' ? 'chip-green' : r.status === 'Submitted' ? 'chip-blue' : 'chip-grey'}">${r.status === 'Queued' ? 'Queued, deposits on publication' : r.status === 'Submitted' ? 'Submitted to Crossref' : 'Registered'}</span></td></tr>`).join('');
+}
+drawDoi();
+document.getElementById('deposit').addEventListener('click', () => { rows.forEach(r => { if (r.status === 'Queued') r.status = 'Submitted'; }); drawDoi(); MJ.toast('2 DOIs sent to Crossref. Status updates when Crossref confirms.'); });
+document.getElementById('saveSet').addEventListener('click', () => MJ.toast('Charge settings saved.'));
+document.getElementById('export').addEventListener('click', () => {
+  const csv = ['Invoice,Article,Author,Amount,Method,Status,Date', ...INVOICES.map(v => [v.id,v.article,v.author,v.amount,v.method,v.status,v.date].map(x => `"${x}"`).join(','))].join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'jljed-invoices.csv'; a.click();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in or register · JLJED</title>
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-active="">
+<div id="site-top"></div>
+<main id="main" class="auth">
+<div class="box stack">
+<div class="tabs" role="tablist" aria-label="Account">
+<button role="tab" id="t-login" aria-selected="true" aria-controls="p-login">Log in</button>
+<button role="tab" id="t-reg" aria-selected="false" aria-controls="p-reg">Register</button>
+</div>
+<section id="p-login" role="tabpanel" aria-labelledby="t-login" class="stack">
+<h1 class="serif" style="font-size:26px">Welcome back</h1>
+<button type="button" class="btn orcid-btn" data-demo="orcid"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#A6CE39"/><path d="M5.3 6.6v5M5.3 4.4v.2M7.8 6.6v5h1.6a2.5 2.5 0 0 0 0-5z" stroke="#fff" stroke-width="1.3" fill="none"/></svg>Sign in with ORCID</button>
+<div class="divider">or with email</div>
+<form class="stack" id="loginForm">
+<label class="lb">Email<input class="in" type="email" autocomplete="username" required></label>
+<label class="lb">Password<input class="in" type="password" autocomplete="current-password" required></label>
+<div class="between"><label class="ck" style="font-size:14px"><input type="checkbox">Keep me signed in</label><a href="#" data-demo="reset" style="font-size:14px">Forgot password?</a></div>
+<button class="btn btn-primary btn-lg" type="submit">Log in</button>
+</form>
+<p class="small">Demo: any email and password will take you to the editorial panel.</p>
+</section>
+<section id="p-reg" role="tabpanel" aria-labelledby="t-reg" class="stack" hidden>
+<h1 class="serif" style="font-size:26px">Create an account</h1>
+<button type="button" class="btn orcid-btn" data-demo="orcid"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#A6CE39"/><path d="M5.3 6.6v5M5.3 4.4v.2M7.8 6.6v5h1.6a2.5 2.5 0 0 0 0-5z" stroke="#fff" stroke-width="1.3" fill="none"/></svg>Register with ORCID</button>
+<div class="divider">or fill in the form</div>
+<form class="stack" id="regForm">
+<div class="form-grid"><label class="lb">Given name<input class="in" autocomplete="given-name" required></label><label class="lb">Family name<input class="in" autocomplete="family-name" required></label></div>
+<label class="lb">Affiliation<input class="in" autocomplete="organization" placeholder="University or institute" required></label>
+<label class="lb">Country<select class="in"><option>Bangladesh</option><option>India</option><option>Nepal</option><option>Pakistan</option><option>Sri Lanka</option><option>Other</option></select></label>
+<label class="lb">Email<input class="in" type="email" autocomplete="email" required></label>
+<label class="lb">Password<span class="hint">At least 10 characters</span><input class="in" type="password" autocomplete="new-password" minlength="10" required></label>
+<fieldset style="border:0;padding:0;margin:0" class="stack-s"><legend style="font-size:14px;font-weight:600;margin-bottom:6px">Register as</legend>
+<label class="ck" style="font-size:14px"><input type="checkbox" checked>Author</label>
+<label class="ck" style="font-size:14px"><input type="checkbox">Reviewer (you can add your areas of expertise later)</label>
+</fieldset>
+<label class="ck" style="font-size:14px"><input type="checkbox" required>I agree to the journal's <a href="policies.html">privacy statement</a>.</label>
+<button class="btn btn-primary btn-lg" type="submit">Create account</button>
+</form>
+</section>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script>
+const tabs = { login: [t('t-login'), t('p-login')], reg: [t('t-reg'), t('p-reg')] };
+function t(id){ return document.getElementById(id); }
+function show(k){ Object.entries(tabs).forEach(([n,[tab,p]]) => { tab.setAttribute('aria-selected', String(n===k)); p.hidden = n!==k; }); }
+t('t-login').addEventListener('click', () => show('login'));
+t('t-reg').addEventListener('click', () => show('reg'));
+if (location.hash === '#register') show('reg');
+document.querySelectorAll('[data-demo="orcid"]').forEach(b => b.addEventListener('click', () => MJ.toast('Demo: ORCID sign-in would open orcid.org here.')));
+document.querySelector('[data-demo="reset"]').addEventListener('click', e => { e.preventDefault(); MJ.toast('Demo: a password reset link would be emailed.'); });
+t('loginForm').addEventListener('submit', e => { e.preventDefault(); location.href = 'admin/index.html'; });
+t('regForm').addEventListener('submit', e => { e.preventDefault(); location.href = 'submit.html'; });
+</script>
+</body>
+</html>

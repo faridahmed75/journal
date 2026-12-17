@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submissions · JLJED Editorial</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="panel" data-root="../" data-active="submissions">
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Editorial panel"></nav>
+<div class="panel-main">
+<div id="topbar"></div>
+<main class="panel-content" id="main">
+<div class="between"><h1>Submissions</h1><a class="btn btn-primary" href="../submit.html">New submission</a></div>
+<div class="tabs" role="tablist" aria-label="Queues">
+<button role="tab" aria-selected="false" data-q="mine">My assigned</button>
+<button role="tab" aria-selected="true" data-q="active">All active</button>
+<button role="tab" aria-selected="false" data-q="archived">Archived</button>
+</div>
+<div class="cluster">
+<label class="sr-only" for="fq">Filter by keyword</label><input class="in" id="fq" placeholder="Filter by ID, title or author" style="max-width:320px">
+<label class="sr-only" for="fstage">Stage</label><select class="in" id="fstage" style="max-width:200px"><option value="">All stages</option><option value="Submission">Desk review</option><option>Review</option><option>Copyediting</option><option>Production</option></select>
+<label class="sr-only" for="fsec">Section</label><select class="in" id="fsec" style="max-width:220px"><option value="">All sections</option><option>Research Articles</option><option>Review Articles</option><option>Short Communications</option></select>
+<span class="small" id="cnt" aria-live="polite"></span>
+</div>
+<div class="table-wrap">
+<table class="t" style="min-width:900px">
+<thead><tr><th scope="col">ID</th><th scope="col">Manuscript</th><th scope="col">Stage</th><th scope="col">Status</th><th scope="col">Editor</th><th scope="col">Next due</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+</main>
+</div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script>
+const stageChip = s => ({ Submission:'<span class="chip chip-amber">Desk review</span>', Review:'<span class="chip chip-blue">Review</span>', Copyediting:'<span class="chip chip-plum">Copyediting</span>', Production:'<span class="chip chip-teal">Production</span>', Declined:'<span class="chip chip-red">Declined</span>' }[s]);
+let queue = 'active';
+const fq = document.getElementById('fq'), fst = document.getElementById('fstage'), fsec = document.getElementById('fsec');
+fq.value = MJ.param('q') || ''; fst.value = MJ.param('stage') || '';
+function draw(){
+  const q = fq.value.toLowerCase();
+  const list = SUBMISSIONS.filter(s =>
+    (queue === 'archived' ? s.stage === 'Declined' : s.stage !== 'Declined') &&
+    (queue !== 'mine' || s.editor === 'Farhana Yasmin' || s.editor === '—') &&
+    (!fst.value || s.stage === fst.value) && (!fsec.value || s.section === fsec.value) &&
+    (!q || [s.id, s.title, s.author].join(' ').toLowerCase().includes(q)));
+  document.getElementById('cnt').textContent = `${list.length} submission${list.length === 1 ? '' : 's'}`;
+  document.getElementById('rows').innerHTML = list.length ? list.map(s => `<tr>
+    <th scope="row"><a class="rowlink" href="submission.html?id=${s.id}">${s.id}</a><div class="small" style="font-weight:400">Round ${s.round}</div></th>
+    <td style="min-width:280px"><a class="rowlink" href="submission.html?id=${s.id}">${MJ.esc(s.title)}</a><div class="small">${MJ.esc(s.author)} · ${s.country} · ${s.section} · Submitted ${s.submitted}</div></td>
+    <td>${stageChip(s.stage)}</td><td>${MJ.esc(s.status)}</td><td>${MJ.esc(s.editor)}</td><td style="white-space:nowrap">${s.due}</td></tr>`).join('')
+    : '<tr><td colspan="6" style="text-align:center;padding:32px" class="muted">No submissions match these filters.</td></tr>';
+}
+document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { queue = b.dataset.q; document.querySelectorAll('[data-q]').forEach(x => x.setAttribute('aria-selected', String(x === b))); draw(); }));
+[fq, fst, fsec].forEach(el => el.addEventListener('input', draw));
+draw();
+</script>
+</body>
+</html>

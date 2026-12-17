@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · JLJED Editorial</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="panel" data-root="../" data-active="dashboard">
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Editorial panel"></nav>
+<div class="panel-main">
+<div id="topbar"></div>
+<main class="panel-content" id="main">
+<div class="between">
+<div class="stack-s" style="gap:2px"><h1>Good afternoon, Farhana</h1><span class="small">Thursday, 17 December 2026 · Vol. 2 No. 1 closes for copy on 15 May 2027</span></div>
+<div class="cluster"><a class="btn" href="issues.html">Plan next issue</a><a class="btn btn-primary" href="submissions.html">Open submission queue</a></div>
+</div>
+
+<div class="tiles" id="tiles"></div>
+
+<div class="row" style="gap:24px">
+<section class="grow box stack" style="padding:20px 22px">
+<div class="between"><h2 style="font-size:17px">Needs your attention</h2><a href="submissions.html" style="font-size:14px;font-weight:600">All submissions</a></div>
+<div class="table-wrap" style="border:0"><table class="t" style="min-width:560px">
+<thead><tr><th scope="col">Submission</th><th scope="col">Task</th><th scope="col">Due</th></tr></thead>
+<tbody>
+<tr><td><a class="rowlink" href="submission.html?id=JLJED-2027-014">JLJED-2027-014</a><div class="small">Seasonal flooding and school attendance in haor communities</div></td><td><span class="chip chip-amber">Desk decision</span></td><td>17 Dec 2026</td></tr>
+<tr><td><a class="rowlink" href="submission.html?id=JLJED-2027-011">JLJED-2027-011</a><div class="small">Brick kilns and particulate air pollution in peri-urban Dhaka</div></td><td><span class="chip chip-red">Review overdue (Dr. Omar Siddiqui)</span></td><td>15 Dec 2026</td></tr>
+<tr><td><a class="rowlink" href="submission.html?id=JLJED-2027-005">JLJED-2027-005</a><div class="small">Flood insurance pilots in the Mekong and Ganges deltas</div></td><td><span class="chip chip-blue">Approve galleys</span></td><td>20 Dec 2026</td></tr>
+<tr><td><a class="rowlink" href="payments.html">INV-2026-029</a><div class="small">Bank transfer proof uploaded by Taslima Begum</div></td><td><span class="chip chip-teal">Confirm payment</span></td><td>20 Dec 2026</td></tr>
+</tbody></table></div>
+</section>
+<section class="side box stack" style="padding:20px 22px">
+<h2 style="font-size:17px">Recent activity</h2>
+<ul class="timeline">
+<li><time>Today 10:42</time><span>New submission <a href="submission.html?id=JLJED-2027-014">JLJED-2027-014</a> from Mahbub Rahman</span></li>
+<li><time>Today 09:15</time><span>Dr. Sunita Rao submitted a review for <a href="submission.html?id=JLJED-2027-011">JLJED-2027-011</a></span></li>
+<li><time>Yesterday</time><span>Rumana Afroz submitted <a href="submission.html?id=JLJED-2027-013">JLJED-2027-013</a></span></li>
+<li><time>15 Dec</time><span>Vol. 1 No. 2 published; 6 DOIs registered with Crossref</span></li>
+<li><time>14 Dec</time><span>Pradeep Thapa paid INV-2026-031 by PayPal</span></li>
+</ul>
+</section>
+</div>
+
+<div class="row" style="gap:24px">
+<section class="grow box stack" style="padding:20px 22px">
+<h2 style="font-size:17px">Submissions by stage</h2>
+<div id="byStage" class="stack-s" style="gap:12px"></div>
+</section>
+<section class="side box stack" style="padding:20px 22px">
+<h2 style="font-size:17px">Editorial performance, last 12 months</h2>
+<dl style="margin:0">
+<div class="kv"><dt>Submissions received</dt><dd>84</dd></div>
+<div class="kv"><dt>Acceptance rate</dt><dd>27%</dd></div>
+<div class="kv"><dt>Median days to desk decision</dt><dd>5</dd></div>
+<div class="kv"><dt>Median days to first decision</dt><dd>24</dd></div>
+<div class="kv"><dt>Median days, submission to publication</dt><dd>96</dd></div>
+<div class="kv"><dt>Reviewer acceptance of invitations</dt><dd>61%</dd></div>
+</dl>
+</section>
+</div>
+</main>
+</div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script>
+const S = SUBMISSIONS, n = st => S.filter(s => s.stage === st).length;
+const tile = (num, label, href) => `<a class="tile" href="${href}"><b>${num}</b><span>${label}</span></a>`;
+document.getElementById('tiles').innerHTML =
+  tile(n('Submission'), 'New, awaiting desk review', 'submissions.html?stage=Submission') +
+  tile(n('Review'), 'In peer review', 'submissions.html?stage=Review') +
+  tile(1, 'Overdue reviews', 'submissions.html?stage=Review') +
+  tile(n('Copyediting'), 'In copyediting', 'submissions.html?stage=Copyediting') +
+  tile(n('Production'), 'In production', 'submissions.html?stage=Production');
+const stages = ['Submission','Review','Copyediting','Production'], max = Math.max(...stages.map(n));
+document.getElementById('byStage').innerHTML = stages.map(st => `<div class="stack-s" style="gap:4px"><div class="between" style="font-size:14px"><span>${st === 'Submission' ? 'Desk review' : st}</span><b>${n(st)}</b></div><div class="bar" role="img" aria-label="${n(st)} submissions"><span style="width:${n(st)/max*100}%"></span></div></div>`).join('');
+</script>
+</body>
+</html>

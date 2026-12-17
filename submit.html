@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit a manuscript · JLJED</title>
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-active="">
+<div id="site-top"></div>
+<main id="main">
+<div class="page-head"><div class="wrap-md">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="authors.html">For authors</a> / Submit</nav>
+<div class="between"><h1>Submit a manuscript</h1><span class="cluster small"><span class="avatar avatar-sm" aria-hidden="true">IJ</span>Signed in as Ishrat Jahan · ORCID linked</span></div>
+<p class="muted">Your progress is saved at each step. There is no charge to submit; the article charge applies only if your paper is accepted.</p>
+</div></div>
+
+<div class="wrap-md section stack" style="padding-top:28px;gap:24px">
+<ol class="steps" id="steps" aria-label="Submission steps">
+<li><span class="dot">1</span>Start</li><li><span class="dot">2</span>Files</li><li><span class="dot">3</span>Details</li><li><span class="dot">4</span>Authors</li><li><span class="dot">5</span>Declarations</li><li><span class="dot">6</span>Review</li>
+</ol>
+
+<form class="box stack" id="wizard" style="padding:32px" novalidate>
+<div class="step stack" data-step="1">
+<h2 style="font-size:20px">Before you start</h2>
+<label class="lb">Section<select class="in" id="fSection"><option>Research Articles</option><option>Review Articles</option><option>Short Communications</option></select></label>
+<label class="lb">Submit to<select class="in"><option>Regular issue</option><option>Special issue: Climate migration in delta regions</option></select></label>
+<fieldset class="stack-s" style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:14px;margin-bottom:8px">Confirm each item</legend>
+<label class="ck"><input type="checkbox" class="req">The manuscript follows the <a href="authors.html" target="_blank">author guidelines</a> and uses the journal template.</label>
+<label class="ck"><input type="checkbox" class="req">The manuscript file has no author names, affiliations or acknowledgements.</label>
+<label class="ck"><input type="checkbox" class="req">The work is original and not under consideration elsewhere.</label>
+<label class="ck"><input type="checkbox" class="req">All co-authors agree to this submission.</label>
+</fieldset>
+<label class="lb">Comments for the editor <span class="hint">Optional</span><textarea class="in" rows="3" placeholder="Anything the editor should know, such as suggested or excluded reviewers"></textarea></label>
+</div>
+
+<div class="step stack" data-step="2" hidden>
+<h2 style="font-size:20px">Upload files</h2>
+<p class="muted" style="font-size:14px">Accepted formats: DOCX, PDF, TEX, ZIP. Maximum 50 MB per file.</p>
+<div class="drop" data-req><span class="stack-s" style="gap:2px"><b>Anonymised manuscript</b><span class="small fname">Required · no author details</span></span><label class="btn btn-sm">Choose file<input type="file" class="sr-only" accept=".docx,.pdf,.tex"></label></div>
+<div class="drop" data-req><span class="stack-s" style="gap:2px"><b>Title page</b><span class="small fname">Required · authors, affiliations, funding, acknowledgements</span></span><label class="btn btn-sm">Choose file<input type="file" class="sr-only" accept=".docx,.pdf"></label></div>
+<div class="drop"><span class="stack-s" style="gap:2px"><b>Figures</b><span class="small fname">Optional · TIFF, PNG or PDF, 300 dpi</span></span><label class="btn btn-sm">Choose files<input type="file" class="sr-only" multiple></label></div>
+<div class="drop"><span class="stack-s" style="gap:2px"><b>Supplementary material</b><span class="small fname">Optional · data, code or appendices</span></span><label class="btn btn-sm">Choose files<input type="file" class="sr-only" multiple></label></div>
+<div class="drop"><span class="stack-s" style="gap:2px"><b>Cover letter</b><span class="small fname">Optional</span></span><label class="btn btn-sm">Choose file<input type="file" class="sr-only"></label></div>
+</div>
+
+<div class="step stack" data-step="3" hidden>
+<h2 style="font-size:20px">Article details</h2>
+<label class="lb">Title<input class="in" id="fTitle" value="Women's water collection time after deep tube well installation in coastal Satkhira"></label>
+<label class="lb">Abstract <span class="hint" id="absCount"></span><textarea class="in" id="fAbs" rows="6">Deep tube wells are being installed across coastal Bangladesh to provide arsenic- and salt-free drinking water. We measured the time women in 210 households spent collecting water before and six months after installation in 12 villages of Satkhira district. Median daily collection time fell from 74 to 31 minutes. Gains were smallest for households more than 500 m from a well.</textarea></label>
+<label class="lb">Keywords <span class="hint">3 to 6, separated by commas</span><input class="in" id="fKw" value="drinking water, gender, time use, tube wells, Satkhira"></label>
+<div class="form-grid">
+<label class="lb">Subject area<select class="in"><option>Water, sanitation and hygiene</option><option>Climate adaptation</option><option>Agriculture and food security</option><option>Environmental health</option></select></label>
+<label class="lb">Study region<input class="in" value="Satkhira, Bangladesh"></label>
+</div>
+</div>
+
+<div class="step stack" data-step="4" hidden>
+<h2 style="font-size:20px">Authors</h2>
+<p class="muted" style="font-size:14px">List authors in the order they should appear. Co-authors are emailed to confirm their participation.</p>
+<div class="table-wrap"><table class="t"><thead><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Affiliation</th><th scope="col">Role</th></tr></thead>
+<tbody id="authorRows">
+<tr><td>1</td><td><b>Ishrat Jahan</b><div class="small">ishrat.j@example.org · ORCID linked</div></td><td>Northern Delta University, Bangladesh</td><td><span class="chip chip-teal">Corresponding</span></td></tr>
+<tr><td>2</td><td><b>Mostafa Kamal</b><div class="small">m.kamal@example.org</div></td><td>Padma Institute of Technology, Bangladesh</td><td><span class="chip chip-amber">Awaiting confirmation</span></td></tr>
+</tbody></table></div>
+<details class="box stack-s" style="padding:16px" id="addAuthor"><summary style="font-weight:600;cursor:pointer">Add a co-author</summary>
+<div class="form-grid" style="margin-top:12px"><label class="lb">Full name<input class="in" id="aName"></label><label class="lb">Email<input class="in" id="aEmail" type="email"></label><label class="lb">Affiliation<input class="in" id="aAff"></label></div>
+<button type="button" class="btn btn-sm" id="aAdd" style="align-self:flex-start;margin-top:12px">Add author</button>
+</details>
+</div>
+
+<div class="step stack" data-step="5" hidden>
+<h2 style="font-size:20px">Declarations</h2>
+<label class="lb">Funding<input class="in" value="This work received no specific grant."></label>
+<label class="lb">Competing interests<input class="in" value="The authors declare no competing interests."></label>
+<label class="lb">Ethics approval<input class="in" value="Approved by the Northern Delta University Ethics Committee (NDU-EC-2026-041)."></label>
+<label class="lb">Data availability<input class="in" value="Survey data are available from the corresponding author on reasonable request."></label>
+<label class="lb">Use of AI tools<select class="in"><option>No AI tools were used</option><option>AI tools were used for language editing only</option><option>AI tools were used in analysis (describe in methods)</option></select></label>
+<div class="box-tint stack-s" style="padding:16px">
+<b>Article charge</b>
+<p style="font-size:14px;color:var(--ink-2)">If accepted, the charge is BDT 12,000. You can request a waiver now; editors deciding on your paper are not told.</p>
+<label class="ck" style="font-size:14px"><input type="checkbox" id="waiver">Request a fee waiver (early-career researcher without funding)</label>
+</div>
+<label class="ck"><input type="checkbox" class="req5" checked>If accepted, I agree to publish under CC BY 4.0.</label>
+</div>
+
+<div class="step stack" data-step="6" hidden>
+<h2 style="font-size:20px">Review and submit</h2>
+<dl class="box" style="margin:0;padding:8px 20px" id="summary"></dl>
+<p style="font-size:14px;color:var(--ink-2)">After you submit, the editorial office runs a technical and similarity check within 3 working days, and an editor makes a desk decision within 7 days. You can follow progress from your dashboard.</p>
+</div>
+
+<div class="step stack-s" data-step="7" hidden role="status">
+<span class="chip chip-green" style="align-self:flex-start">Submission received</span>
+<h2 class="serif" style="font-size:26px">Thank you. Your manuscript is with the editorial office.</h2>
+<p style="color:var(--ink-2)">Submission ID <b>JLJED-2027-015</b>. A confirmation has been emailed to ishrat.j@example.org and to your co-authors.</p>
+<div class="cluster" style="margin-top:8px"><a class="btn btn-primary" href="admin/submissions.html">See it in the editorial panel</a><a class="btn" href="index.html">Back to the journal</a></div>
+</div>
+
+<p class="note note-amber" id="err" role="alert" hidden></p>
+<div class="between" id="navBtns" style="border-top:1px solid var(--line-2);padding-top:20px">
+<button type="button" class="btn" id="back">Back</button>
+<div class="cluster"><button type="button" class="btn" id="save">Save draft</button><button type="button" class="btn btn-primary" id="next">Continue</button></div>
+</div>
+</form>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script>
+let step = 1;
+const $ = id => document.getElementById(id);
+const steps = document.querySelectorAll('#steps li'), panes = document.querySelectorAll('.step'), err = $('err');
+document.querySelectorAll('.drop input[type=file]').forEach(inp => inp.addEventListener('change', () => {
+  const d = inp.closest('.drop'), n = inp.files.length;
+  if (n) { d.classList.add('done'); d.querySelector('.fname').textContent = n > 1 ? `${n} files selected` : `${inp.files[0].name} · ${(inp.files[0].size/1024).toFixed(0)} KB`; }
+}));
+const absCount = () => $('absCount').textContent = `${$('fAbs').value.trim().split(/\s+/).filter(Boolean).length} / 250 words`;
+$('fAbs').addEventListener('input', absCount); absCount();
+$('aAdd').addEventListener('click', () => {
+  const n = $('aName').value.trim(); if (!n) return MJ.toast('Enter the co-author\'s name');
+  const rows = $('authorRows');
+  rows.insertAdjacentHTML('beforeend', `<tr><td>${rows.children.length + 1}</td><td><b>${MJ.esc(n)}</b><div class="small">${MJ.esc($('aEmail').value)}</div></td><td>${MJ.esc($('aAff').value)}</td><td><span class="chip chip-amber">Awaiting confirmation</span></td></tr>`);
+  ['aName','aEmail','aAff'].forEach(i => $(i).value = ''); $('addAuthor').open = false; MJ.toast('Co-author added; they will be asked to confirm.');
+});
+function valid(){
+  if (step === 1 && [...document.querySelectorAll('.req')].some(c => !c.checked)) return 'Please confirm all four items before continuing.';
+  if (step === 2 && [...document.querySelectorAll('[data-req]')].some(d => !d.classList.contains('done'))) return 'Upload the anonymised manuscript and the title page. (Demo: choose any file from your computer.)';
+  if (step === 3 && !$('fTitle').value.trim()) return 'Add a title.';
+  return '';
+}
+function render(){
+  panes.forEach(p => p.hidden = Number(p.dataset.step) !== step);
+  steps.forEach((li, i) => { const n = i + 1; li.className = n === step ? 'current' : (n < step ? 'past' : ''); li.querySelector('.dot').textContent = n < step ? '✓' : n; n === step ? li.setAttribute('aria-current','step') : li.removeAttribute('aria-current'); });
+  $('navBtns').hidden = step === 7; $('back').disabled = step === 1;
+  $('next').textContent = step === 6 ? 'Submit manuscript' : 'Continue';
+  err.hidden = true;
+  if (step === 6) {
+    const files = [...document.querySelectorAll('.drop.done .fname')].map(f => f.textContent.split(' · ')[0]);
+    const row = (k,v) => `<div class="kv"><dt>${k}</dt><dd style="max-width:65%">${MJ.esc(v)}</dd></div>`;
+    $('summary').innerHTML = row('Section', $('fSection').value) + row('Title', $('fTitle').value) + row('Keywords', $('fKw').value) + row('Files', files.join(', ') || '—') + row('Authors', [...$('authorRows').querySelectorAll('b')].map(b=>b.textContent).join(', ')) + row('Fee waiver', $('waiver').checked ? 'Requested' : 'Not requested');
+  }
+}
+$('next').addEventListener('click', () => { const m = valid(); if (m) { err.textContent = m; err.hidden = false; return; } step++; render(); window.scrollTo({top:0}); });
+$('back').addEventListener('click', () => { step = Math.max(1, step - 1); render(); });
+$('save').addEventListener('click', () => MJ.toast('Draft saved. You can finish it later from your dashboard.'));
+render();
+</script>
+</body>
+</html>

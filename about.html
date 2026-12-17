@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the journal · JLJED</title>
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-active="about">
+<div id="site-top"></div>
+<main id="main">
+<div class="page-head"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / About</nav>
+<h1>About the journal</h1>
+<p class="lead" style="max-width:760px">An international, open access journal for research on environment and development in deltas, coasts and river basins.</p>
+</div></div>
+<div class="wrap section" style="padding-top:32px">
+<div class="row">
+<nav class="side" aria-label="Sections" style="flex:0 1 220px"><div class="subnav">
+<a href="#aims">Aims and scope</a><a href="#details">Journal details</a><a href="#indexing">Indexing and archiving</a><a href="#publisher">Publisher</a><a href="#contact">Contact</a>
+</div></nav>
+<div class="grow prose">
+<h2 id="aims" style="margin-top:0">Aims and scope</h2>
+<p id="scopeText"></p>
+<p>We welcome original research articles, systematic and critical reviews, and short communications. We publish work from any discipline when it speaks to environmental change and human development in these settings, including:</p>
+<ul>
+<li>Climate adaptation and disaster risk reduction</li>
+<li>Water resources, water quality, sanitation and hygiene</li>
+<li>Agriculture, fisheries and food security under environmental stress</li>
+<li>Coastal and riverine ecosystems and nature-based solutions</li>
+<li>Urban environments, heat and pollution</li>
+<li>Environmental health, migration and livelihoods</li>
+</ul>
+<p>We give priority to studies that use field data from the regions concerned and that involve local researchers as authors.</p>
+
+<h2 id="details">Journal details</h2>
+<table>
+<tbody>
+<tr><th scope="row">Full title</th><td>JoulesLabs Journal of Environment and Development</td></tr>
+<tr><th scope="row">Abbreviation</th><td>JLJED (ISO 4: JoulesLabs J. Environ. Dev.)</td></tr>
+<tr><th scope="row">ISSN</th><td>Online: applied for · Print: applied for</td></tr>
+<tr><th scope="row">DOI prefix</th><td>10.5555 (Crossref)</td></tr>
+<tr><th scope="row">Frequency</th><td>Two issues a year (June and December); articles appear online as soon as they are ready</td></tr>
+<tr><th scope="row">Language</th><td>English</td></tr>
+<tr><th scope="row">First published</th><td>June 2026</td></tr>
+<tr><th scope="row">Peer review</th><td>Double-blind, at least two external reviewers</td></tr>
+<tr><th scope="row">Licence</th><td>Creative Commons Attribution 4.0 (CC BY 4.0)</td></tr>
+<tr><th scope="row">Article charge</th><td>BDT 12,000 (Bangladesh) or USD 150 (other countries), billed after acceptance. <a href="policies.html#apc">Waivers</a></td></tr>
+</tbody>
+</table>
+
+<h2 id="indexing">Indexing and archiving</h2>
+<p>Every article is registered with Crossref and receives a DOI. Article pages carry Google Scholar citation tags, and metadata is available to harvesters through an OAI-PMH endpoint.</p>
+<table>
+<thead><tr><th scope="col">Service</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>Google Scholar</td><td>Indexed</td></tr>
+<tr><td>Crossref (DOI registration)</td><td>Member</td></tr>
+<tr><td>ORCID</td><td>Integrated at submission and in published articles</td></tr>
+<tr><td>Directory of Open Access Journals (DOAJ)</td><td>Application planned after one year of publishing</td></tr>
+<tr><td>Scopus</td><td>Application planned after two years of regular issues</td></tr>
+<tr><td>PKP Preservation Network</td><td>Archived</td></tr>
+</tbody>
+</table>
+
+<h2 id="publisher">Publisher</h2>
+<p>JLJED is published by <a href="https://jouleslabs.com">JoulesLabs</a>, Dhaka, Bangladesh, which runs the journal platform. Editorial decisions rest with the editors and the editorial board alone.</p>
+
+<h2 id="contact">Contact</h2>
+<p>Editorial office: <a href="mailto:editorial@jljed.example">editorial@jljed.example</a><br>JoulesLabs, Dhaka, Bangladesh · <a href="https://jouleslabs.com">jouleslabs.com</a></p>
+<form class="box stack" style="margin-top:16px" id="contactForm">
+<h3 style="margin:0">Send a message to the editorial office</h3>
+<div class="form-grid"><label class="lb">Your name<input class="in" required autocomplete="name"></label><label class="lb">Email<input class="in" type="email" required autocomplete="email"></label></div>
+<label class="lb">Subject<select class="in"><option>Question about a submission</option><option>Becoming a reviewer</option><option>Article charge or waiver</option><option>Other</option></select></label>
+<label class="lb">Message<textarea class="in" rows="4" required></textarea></label>
+<button class="btn btn-primary" type="submit" style="align-self:flex-start">Send message</button>
+</form>
+</div>
+</div>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script>
+document.getElementById('scopeText').textContent = JOURNAL.scope;
+document.getElementById('contactForm').addEventListener('submit', e => { e.preventDefault(); e.target.reset(); MJ.toast('Demo: your message would be sent to the editorial office.'); });
+</script>
+</body>
+</html>

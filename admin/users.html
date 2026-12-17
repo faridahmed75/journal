@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Users and roles · JLJED Editorial</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="panel" data-root="../" data-active="users">
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Editorial panel"></nav>
+<div class="panel-main">
+<div id="topbar"></div>
+<main class="panel-content" id="main">
+<div class="between"><h1>Users and roles</h1><button class="btn btn-primary" type="button" id="invite">Invite user</button></div>
+<div class="cluster">
+<label class="sr-only" for="uq">Search users</label><input class="in" id="uq" placeholder="Search by name or email" style="max-width:320px">
+<label class="sr-only" for="ur">Role</label><select class="in" id="ur" style="max-width:220px"><option value="">All roles</option><option>Editor-in-Chief</option><option>Managing Editor</option><option>Journal Manager</option><option>Section Editor</option><option>Reviewer</option><option>Author</option><option>Copyeditor</option><option>Layout Editor</option></select>
+<span class="small" id="ucnt"></span>
+</div>
+<div class="table-wrap"><table class="t" style="min-width:760px">
+<thead><tr><th scope="col">Name</th><th scope="col">Roles</th><th scope="col">Country</th><th scope="col">Last active</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+<tbody id="urows"></tbody>
+</table></div>
+<section class="box stack-s" style="padding:20px 22px">
+<h2 style="font-size:17px">What each role can do</h2>
+<div class="table-wrap" style="border:0"><table class="t" style="min-width:640px">
+<thead><tr><th scope="col">Role</th><th scope="col">Access</th></tr></thead>
+<tbody>
+<tr><th scope="row">Journal Manager</th><td>All settings, users, payments, issues and every submission</td></tr>
+<tr><th scope="row">Editor-in-Chief</th><td>Final decisions on all submissions; assigns section editors</td></tr>
+<tr><th scope="row">Section Editor</th><td>Desk review, reviewer invitations and decisions for assigned submissions</td></tr>
+<tr><th scope="row">Reviewer</th><td>Only the anonymised files of submissions they agree to review</td></tr>
+<tr><th scope="row">Copyeditor / Layout Editor</th><td>Accepted submissions in copyediting and production</td></tr>
+<tr><th scope="row">Author</th><td>Their own submissions, messages, invoices and proofs</td></tr>
+</tbody></table></div>
+</section>
+</main>
+</div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script>
+const roleChip = r => `<span class="chip ${/Editor-in-Chief|Managing|Manager/.test(r) ? 'chip-teal' : /Section/.test(r) ? 'chip-blue' : r === 'Reviewer' ? 'chip-amber' : r === 'Author' ? 'chip-grey' : 'chip-plum'}">${r}</span>`;
+const uq = document.getElementById('uq'), ur = document.getElementById('ur');
+function draw(){
+  const q = uq.value.toLowerCase();
+  const list = USERS.filter(u => (!q || (u.name + u.email).toLowerCase().includes(q)) && (!ur.value || u.roles.includes(ur.value)));
+  document.getElementById('ucnt').textContent = `${list.length} of ${USERS.length} users`;
+  document.getElementById('urows').innerHTML = list.map(u => `<tr>
+    <td><div class="cluster" style="gap:10px;flex-wrap:nowrap"><span class="avatar avatar-sm" aria-hidden="true">${MJ.initials(u.name)}</span><span><b>${MJ.esc(u.name)}</b><div class="small">${u.email}</div></span></div></td>
+    <td><div class="chips">${u.roles.map(roleChip).join('')}</div></td><td>${u.country}</td><td>${u.lastActive}</td>
+    <td style="white-space:nowrap"><button class="btn btn-sm" type="button" data-t="Demo: edit roles for ${MJ.esc(u.name)}.">Edit roles</button></td></tr>`).join('');
+}
+[uq, ur].forEach(el => el.addEventListener('input', draw)); draw();
+document.addEventListener('click', e => { const t = e.target.closest('[data-t]'); if (t) MJ.toast(t.dataset.t); });
+document.getElementById('invite').addEventListener('click', () => MJ.toast('Demo: invite by email and choose roles; the person sets their own password.'));
+</script>
+</body>
+</html>

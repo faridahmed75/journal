@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Current issue · JLJED</title>
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-active="issue">
+<div id="site-top"></div>
+<main id="main">
+<div class="page-head"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="archive.html">Archive</a> / <span id="crumb"></span></nav>
+<div class="row" style="gap:32px;align-items:center">
+<img class="cover" id="cover" src="" alt="" style="width:170px">
+<div class="grow stack-s">
+<span class="eyebrow" id="kicker"></span>
+<h1 id="ititle"></h1>
+<p class="muted" id="imeta"></p>
+<div class="cluster" style="margin-top:8px"><a class="btn btn-primary" href="#" data-pdf>Download full issue (PDF)</a><a class="btn" href="archive.html">All issues</a></div>
+</div>
+</div>
+</div></div>
+<section class="wrap section" style="padding-top:24px">
+<div class="row">
+<div class="grow" id="toc"></div>
+<aside class="side stack">
+<div class="box stack-s"><h2 style="font-size:17px">In this issue</h2><dl style="margin:0" id="facts"></dl></div>
+<div class="box-tint stack-s"><h2 style="font-size:17px">Publish with JLJED</h2><p style="font-size:14px;color:var(--ink-2)">Desk decision within 7 days. Double-blind review. Fee waivers available.</p><a class="btn btn-primary" href="submit.html" style="align-self:flex-start">Submit a manuscript</a></div>
+</aside>
+</div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script>
+const iss = MJ.issue(MJ.param('id')) || MJ.currentIssue();
+if (!iss.current) document.querySelector('.nav a[aria-current]')?.removeAttribute('aria-current');
+document.title = `Vol. ${iss.vol} No. ${iss.no} (${iss.date}) · JLJED`;
+document.getElementById('crumb').textContent = `Vol. ${iss.vol} No. ${iss.no}`;
+document.getElementById('cover').src = `assets/img/cover-${iss.id}.svg`;
+document.getElementById('cover').alt = `Cover of Volume ${iss.vol}, Issue ${iss.no}`;
+document.getElementById('kicker').textContent = iss.current ? 'Current issue' : 'Past issue';
+document.getElementById('ititle').textContent = `Vol. ${iss.vol} No. ${iss.no} (${iss.date}): ${iss.title}`;
+document.getElementById('imeta').textContent = `Published ${new Date(iss.published).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})} · Pages ${iss.pages}`;
+const arts = ARTICLES.filter(a => a.issue === iss.id);
+const order = ['Editorial','Research Articles','Review Articles','Short Communications'];
+document.getElementById('toc').innerHTML = order.filter(s => arts.some(a => a.section === s)).map(s =>
+  `<h2 class="toc-section">${s}</h2>` + arts.filter(a => a.section === s).map(a => MJ.articleItem(a, {hideSection:true})).join('')).join('');
+const kv = (k,v) => `<div class="kv"><dt>${k}</dt><dd>${v}</dd></div>`;
+document.getElementById('facts').innerHTML = kv('Articles', arts.length) + kv('Pages', iss.pages) + kv('Authors', new Set(arts.flatMap(a=>a.authors.map(x=>x.name))).size) + kv('Views', arts.reduce((n,a)=>n+a.views,0).toLocaleString());
+</script>
+</body>
+</html>

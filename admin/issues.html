@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issues · JLJED Editorial</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="panel" data-root="../" data-active="issues">
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Editorial panel"></nav>
+<div class="panel-main">
+<div id="topbar"></div>
+<main class="panel-content" id="main">
+<div class="between"><h1>Issues</h1><button class="btn btn-primary" type="button" id="newIssue">Create issue</button></div>
+
+<section class="box stack" style="padding:20px 22px">
+<div class="between">
+<div class="stack-s" style="gap:2px"><span class="eyebrow">Next issue · unpublished</span><h2 style="font-size:20px">Vol. 2 No. 1 (June 2027)</h2><span class="small">Planned publication 15 June 2027 · copy deadline 15 May 2027</span></div>
+<div class="cluster"><button class="btn" type="button" data-t="Demo: upload or replace the cover image.">Cover image</button><button class="btn" type="button" data-t="Demo: preview the issue table of contents as readers will see it.">Preview</button><button class="btn btn-primary" type="button" id="publish">Publish issue</button></div>
+</div>
+<div class="stack-s" style="gap:6px"><div class="between small"><span>Articles ready: <b id="ready">2</b> of 6 planned</span><span id="pct">33%</span></div><div class="bar"><span id="fill" style="width:33%"></span></div></div>
+<div class="table-wrap" style="border:0"><table class="t" style="min-width:640px">
+<thead><tr><th scope="col">Order</th><th scope="col">Article</th><th scope="col">Section</th><th scope="col">Pages</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><a class="rowlink" href="submission.html?id=JLJED-2027-004">Heat stress among garment workers in Gazipur</a><div class="small">Taslima Begum et al.</div></td><td>Research Articles</td><td>1–17</td><td><span class="chip chip-green">Ready</span></td></tr>
+<tr><td>2</td><td><a class="rowlink" href="submission.html?id=JLJED-2027-005">Flood insurance pilots in the Mekong and Ganges deltas: a comparison</a><div class="small">Nguyen Van Minh et al.</div></td><td>Review Articles</td><td>18–40</td><td><span class="chip chip-green">Ready</span></td></tr>
+<tr><td>3</td><td><a class="rowlink" href="submission.html?id=JLJED-2027-007">River sand mining and bank stability on the Teesta</a><div class="small">Pradeep Thapa et al.</div></td><td>Research Articles</td><td>—</td><td><span class="chip chip-plum">In copyediting</span></td></tr>
+<tr><td>4–6</td><td class="muted">Open slots for papers accepted by 15 May 2027</td><td>—</td><td>—</td><td><span class="chip chip-grey">Open</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="stack">
+<h2 style="font-size:18px">Published issues</h2>
+<div class="table-wrap"><table class="t" style="min-width:640px">
+<thead><tr><th scope="col">Issue</th><th scope="col">Published</th><th scope="col">Articles</th><th scope="col">Views</th><th scope="col">DOIs</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+<tbody id="pub"></tbody>
+</table></div>
+</section>
+</main>
+</div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script>
+document.getElementById('pub').innerHTML = ISSUES.map(i => {
+  const arts = ARTICLES.filter(a => a.issue === i.id);
+  return `<tr><th scope="row">Vol. ${i.vol} No. ${i.no}<div class="small" style="font-weight:400">${MJ.esc(i.title)}</div></th><td>${new Date(i.published).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</td><td>${arts.length}</td><td>${arts.reduce((n,a)=>n+a.views,0).toLocaleString()}</td><td><span class="chip chip-green">${arts.length} registered</span></td><td><a class="btn btn-sm" href="../issue.html?id=${i.id}">View on site</a></td></tr>`;
+}).join('');
+document.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => MJ.toast(b.dataset.t)));
+document.getElementById('publish').addEventListener('click', () => MJ.toast('Only 2 of 6 articles are ready. Finish production, or reduce the planned count, before publishing.'));
+document.getElementById('newIssue').addEventListener('click', () => MJ.toast('Demo: create Vol. 2 No. 2 (December 2027) or a special issue.'));
+</script>
+</body>
+</html>

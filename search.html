@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search · JLJED</title>
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-active="">
+<div id="site-top"></div>
+<main id="main">
+<div class="page-head"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Search</nav>
+<h1>Search articles</h1>
+<form class="searchbar" role="search" id="sform" style="max-width:720px">
+<label class="sr-only" for="sq">Search terms</label>
+<input class="in" id="sq" name="q" type="search" placeholder="Title, author, keyword or abstract">
+<button class="btn btn-primary" type="submit">Search</button>
+</form>
+</div></div>
+<div class="wrap section" style="padding-top:24px">
+<div class="row">
+<aside class="side" style="flex:0 1 240px">
+<form class="box stack" id="filters" style="padding:20px">
+<h2 style="font-size:15px">Filter results</h2>
+<label class="lb">Article type<select class="in" name="section"><option value="">All types</option><option>Research Articles</option><option>Review Articles</option><option>Short Communications</option><option>Editorial</option></select></label>
+<label class="lb">Issue<select class="in" name="issue"><option value="">All issues</option><option value="v1n2">Vol. 1 No. 2 (Dec 2026)</option><option value="v1n1">Vol. 1 No. 1 (Jun 2026)</option></select></label>
+<label class="lb">Sort by<select class="in" name="sort"><option value="relevance">Relevance</option><option value="views">Most read</option><option value="cited">Most cited</option></select></label>
+</form>
+</aside>
+<div class="grow">
+<p class="small" id="count" aria-live="polite"></p>
+<div id="results"></div>
+</div>
+</div>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script>
+const sq = document.getElementById('sq'), f = document.getElementById('filters');
+sq.value = MJ.param('q') || '';
+function run(){
+  const q = sq.value.trim().toLowerCase(), sec = f.section.value, iss = f.issue.value, sort = f.sort.value;
+  const terms = q.split(/\s+/).filter(Boolean);
+  let res = ARTICLES.map(a => {
+    const hay = [a.title, a.abstract, a.keywords.join(' '), MJ.authorNames(a)].join(' ').toLowerCase();
+    const score = terms.reduce((n,t) => n + (a.title.toLowerCase().includes(t) ? 3 : 0) + (hay.includes(t) ? 1 : 0), 0);
+    return { a, score, ok: terms.every(t => hay.includes(t)) };
+  }).filter(r => r.ok && (!sec || r.a.section === sec) && (!iss || r.a.issue === iss));
+  res.sort(sort === 'views' ? (x,y)=>y.a.views-x.a.views : sort === 'cited' ? (x,y)=>y.a.citations-x.a.citations : (x,y)=>y.score-x.score || y.a.views-x.a.views);
+  document.getElementById('count').textContent = `${res.length} result${res.length === 1 ? '' : 's'}${q ? ` for “${sq.value.trim()}”` : ''}`;
+  document.getElementById('results').innerHTML = res.length ? res.map(r => MJ.articleItem(r.a)).join('') : '<div class="box"><b>No articles found.</b><p class="muted">Try fewer words, or check the spelling.</p></div>';
+}
+document.getElementById('sform').addEventListener('submit', e => { e.preventDefault(); history.replaceState(null,'',`?q=${encodeURIComponent(sq.value)}`); run(); });
+f.addEventListener('change', run);
+run();
+</script>
+</body>
+</html>

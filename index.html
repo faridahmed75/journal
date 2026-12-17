@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JoulesLabs Journal of Environment and Development (JLJED)</title>
+<meta name="description" content="JLJED is an open access, double-blind peer-reviewed journal on environment and development in deltas, coasts and river basins of the Global South.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-active="home">
+<div id="site-top"></div>
+<main id="main">
+<section class="hero">
+<div class="wrap">
+<div class="grow stack">
+<span class="eyebrow">Open access · Double-blind peer review · Since 2026</span>
+<h1>Research for the people who live with rivers, deltas and coasts</h1>
+<p class="lead" id="scope"></p>
+<div class="cluster" style="margin-top:4px">
+<a class="btn btn-primary btn-lg" href="submit.html">Submit a manuscript</a>
+<a class="btn btn-lg" href="issue.html">Read the current issue</a>
+</div>
+<form class="searchbar" role="search" action="search.html" style="max-width:560px;margin-top:8px">
+<label class="sr-only" for="q">Search articles</label>
+<input class="in" id="q" name="q" type="search" placeholder="Search articles, authors, keywords">
+<button class="btn" type="submit">Search</button>
+</form>
+</div>
+<a href="issue.html" aria-label="Current issue: Volume 1, Issue 2, December 2026"><img class="cover" src="assets/img/cover-v1n2.svg" alt="Cover of the current issue"></a>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:32px">
+<div class="stats" aria-label="Journal metrics">
+<div class="stat"><b id="st1"></b><span>Acceptance rate</span></div>
+<div class="stat"><b id="st2"></b><span>Median days to first decision</span></div>
+<div class="stat"><b id="st3"></b><span>Median days, submission to publication</span></div>
+<div class="stat"><b id="st4"></b><span>Countries of authors</span></div>
+</div>
+</section>
+
+<section class="wrap section">
+<div class="row">
+<div class="grow">
+<div class="sec-head"><h2>Current issue</h2><a href="issue.html" style="font-weight:600">Vol. 1 No. 2 (December 2026) · Full issue</a></div>
+<div id="latest"></div>
+<a class="btn" href="issue.html" style="margin-top:12px">View all articles in this issue</a>
+</div>
+<aside class="side stack">
+<section class="box stack-s">
+<h2 style="font-size:18px">Announcements</h2>
+<div id="news"></div>
+</section>
+<section class="box stack-s">
+<h2 style="font-size:18px">Most read</h2>
+<ol id="mostread" style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px;font-size:15px"></ol>
+</section>
+<section class="box-tint stack-s">
+<h2 style="font-size:18px">Journal at a glance</h2>
+<dl style="margin:0">
+<div class="kv"><dt>Peer review</dt><dd>Double-blind, 2–3 reviewers</dd></div>
+<div class="kv"><dt>Frequency</dt><dd>June and December</dd></div>
+<div class="kv"><dt>Licence</dt><dd>CC BY 4.0</dd></div>
+<div class="kv"><dt>Article charge</dt><dd>BDT 12,000 / USD 150</dd></div>
+<div class="kv"><dt>Waivers</dt><dd>Available</dd></div>
+</dl>
+</section>
+</aside>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="stack-s" style="flex:999 1 480px">
+<span class="eyebrow" style="color:#BFE5E7">Call for papers</span>
+<h2>Special issue: Climate migration in delta regions</h2>
+<p>Guest editors Dr. Daniel Brooks and Dr. Amina Okafor invite research on displacement, planned relocation and urban arrival. Submissions close 31 March 2027.</p>
+</div>
+<div class="cluster"><a class="btn btn-ghost" href="authors.html">Author guidelines</a><a class="btn btn-white" href="submit.html">Submit to the special issue</a></div>
+</div>
+</section>
+
+<section class="wrap section">
+<div class="grid-3">
+<div class="stack-s"><h2 style="font-size:18px">Fast, fair review</h2><p class="muted">Every manuscript gets a desk decision within 7 days and is sent to at least two independent reviewers under double-blind review.</p><a href="policies.html#peer-review" style="font-weight:600">How peer review works</a></div>
+<div class="stack-s"><h2 style="font-size:18px">Free to read, fair to publish</h2><p class="muted">All articles are free to read under CC BY 4.0. The article charge is billed only after acceptance, with full waivers for authors who need them.</p><a href="policies.html#apc" style="font-weight:600">Charges and waivers</a></div>
+<div class="stack-s" id="indexing"><h2 style="font-size:18px">Findable and citable</h2><p class="muted">Every article gets a Crossref DOI and is exposed to Google Scholar and indexers through citation tags and OAI-PMH. DOAJ application planned after the first year.</p><a href="about.html#indexing" style="font-weight:600">Indexing and archiving</a></div>
+</div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script>
+const J = JOURNAL;
+document.getElementById('scope').textContent = J.scope;
+['acceptance','firstDecision','toPublication','countries'].forEach((k,i)=>{ document.getElementById('st'+(i+1)).textContent = String(J.stats[k]).replace(' days',''); });
+const cur = MJ.currentIssue();
+document.getElementById('latest').innerHTML = ARTICLES.filter(a => a.issue === cur.id).map(a => MJ.articleItem(a)).join('');
+document.getElementById('news').innerHTML = ANNOUNCEMENTS.map(n => `<div style="padding:10px 0;border-bottom:1px solid var(--line-2)"><div class="small">${n.date}</div><div style="font-weight:600">${MJ.esc(n.title)}</div><div style="font-size:14px;color:var(--ink-2)">${MJ.esc(n.text)}</div></div>`).join('');
+document.getElementById('mostread').innerHTML = [...ARTICLES].sort((a,b)=>b.views-a.views).slice(0,5).map(a => `<li><a href="${MJ.articleUrl(a)}" style="color:var(--ink);text-decoration:none;font-weight:500">${MJ.esc(a.title)}</a><div class="small">${a.views.toLocaleString()} views</div></li>`).join('');
+</script>
+</body>
+</html>
